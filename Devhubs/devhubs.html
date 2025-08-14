@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brand — Ecommerce Homepage (Pixel‑Perfect)</title>
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card:#fff;
+      --muted:#6b7280;
+      --text:#0f172a;
+      --brand:#2b6ef2;
+      --accent:#12b886;
+      --danger:#ef4444;
+      --border:#e5e7eb;
+      --soft:#f0f3f8;
+      --chip:#eef2ff;
+      --gold:#f59e0b;
+      --shadow:0 6px 18px rgba(16,24,40,.08);
+      --radius:14px;
+      --radius-lg:18px;
+      --max:1160px; /* working canvas width approximating the mock */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:var(--bg); color:var(--text);
+      font:14px/1.4 "Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    a{color:inherit; text-decoration:none}
+    img{display:block; width:100%; height:auto}
+    .container{max-width:var(--max); margin:0 auto; padding:0 16px}
+    .chip{background:var(--chip); color:#3b5bdb; border-radius:999px; padding:2px 8px; font-weight:600; font-size:12px}
+    .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 14px; border-radius:10px; background:var(--brand); color:#fff; border:0; cursor:pointer; box-shadow:var(--shadow)}
+    .btn.secondary{background:#1118270d; color:#111827}
+    .btn.link{background:transparent; color:var(--brand); box-shadow:none; padding:0}
+    .badge{display:inline-block; padding:2px 6px; border-radius:999px; font-size:11px; font-weight:700}
+    .badge.sale{background:#fee2e2; color:#b91c1c}
+    .badge.new{background:#dcfce7; color:#166534}
+    .tag{font-size:12px; color:var(--muted)}
+
+    /* ===== Top utility bar ===== */
+    .topbar{background:#fff; border-bottom:1px solid var(--border)}
+    .topbar .wrap{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0}
+    .brand{display:flex; align-items:center; gap:10px; font-weight:800}
+    .brand .logo{width:28px; height:28px; border-radius:6px; background:linear-gradient(135deg,#60a5fa,#2563eb); display:grid; place-items:center; color:#fff; font-weight:900}
+    .search{display:flex; align-items:center; gap:10px; flex:1; max-width:560px}
+    .search .select{border:1px solid var(--border); background:#fff; border-radius:10px; padding:8px 10px; font-weight:600;}
+    .search input{flex:1; border:1px solid var(--border); border-radius:10px; padding:10px 12px}
+    .search button{white-space:nowrap}
+    .actions{display:flex; align-items:center; gap:14px}
+    .actions a{display:flex; align-items:center; gap:6px; color:var(--muted)}
+
+    /* ===== Main nav ===== */
+    .nav{background:#fff; border-bottom:1px solid var(--border)}
+    .nav .wrap{display:flex; gap:18px; padding:10px 0; align-items:center; overflow:auto}
+    .nav a{padding:6px 10px; border-radius:8px; color:#111827; font-weight:600}
+    .nav a.active, .nav a:hover{background:#f3f4f6}
+
+    /* ===== Hero + sidebar ===== */
+    .hero-row{display:grid; grid-template-columns:220px 1fr 260px; gap:16px; margin:16px 0}
+    .sidecats{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:8px}
+    .sidecats h4{margin:6px 8px 10px; font-size:13px; color:#6b7280; font-weight:800; letter-spacing:.02em}
+    .sidecats ul{margin:0; padding:0; list-style:none}
+    .sidecats li{display:flex; align-items:center; justify-content:space-between; padding:10px 10px; border-radius:10px; cursor:pointer}
+    .sidecats li:hover{background:#f8fafc}
+    .sidecats li span{color:#334155}
+
+    .hero{background:#eaf2ff; border-radius:var(--radius-lg); padding:22px; position:relative; overflow:hidden; min-height:220px}
+    .hero h2{font-size:28px; margin:0 0 6px}
+    .hero p{margin:0 0 12px; color:#374151}
+    .hero .art{position:absolute; right:18px; bottom:6px; width:50%; max-width:380px; border-radius:16px; box-shadow:var(--shadow)}
+
+    .user-card{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:14px; display:grid; gap:10px}
+    .user-top{display:flex; align-items:center; gap:10px}
+    .avatar{width:36px; height:36px; border-radius:999px; background:#c7d2fe}
+    .user-actions .btn{width:100%}
+    .stack{display:grid; gap:10px}
+    .note{font-size:12px; color:#334155; background:#fffbeb; border:1px solid #fde68a; padding:10px; border-radius:10px}
+
+    /* ===== Deal strip ===== */
+    .deals{background:#fff; border:1px solid var(--border); border-radius:var(--radius); padding:12px; margin:8px 0}
+    .deals h4{margin:6px 0 10px}
+    .deals-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:12px}
+    .deal{background:#fff; border:1px solid var(--border); border-radius:12px; padding:12px; display:grid; gap:8px; align-content:start}
+    .deal .thumb{height:76px; background:var(--soft); border-radius:10px; overflow:hidden}
+    .deal .title{font-weight:700; font-size:13px}
+    .timer{display:flex; gap:6px}
+    .timebox{background:#111827; color:#fff; border-radius:8px; padding:6px 8px; font-size:12px; min-width:34px; text-align:center}
+
+    /* ===== Section blocks with mini cards ===== */
+    .section{margin:18px 0}
+    .section .head{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
+    .cards-grid{display:grid; grid-template-columns:repeat(6,1fr); gap:12px}
+    .card{background:#fff; border:1px solid var(--border); border-radius:12px; overflow:hidden; display:grid}
+    .card .pic{aspect-ratio: 1.4 / 1; background:#eef2f7}
+    .card .body{padding:10px; display:grid; gap:6px}
+    .card .title{font-weight:700}
+
+    /* ===== RFQ banner with form ===== */
+    .rfq{background:#e9f2ff; border-radius:var(--radius-lg); padding:24px; display:grid; grid-template-columns:1fr 380px; gap:18px; align-items:center}
+    .rfq h3{font-size:22px; margin:0 0 8px}
+    .rfq .form{background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px; display:grid; gap:10px}
+    .rfq input, .rfq textarea, .rfq select{width:100%; border:1px solid var(--border); border-radius:10px; padding:10px}
+
+    /* ===== Recommended grid ===== */
+    .grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+    .product{background:#fff; border:1px solid var(--border); border-radius:12px; overflow:hidden}
+    .product .thumb{height:150px; background:#f2f4f8}
+    .product .info{padding:10px}
+    .price{font-weight:800}
+
+    /* ===== Extra services ===== */
+    .services{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+    .svc{background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden}
+    .svc .thumb{height:128px; background:#eef2ff}
+    .svc .body{padding:12px}
+
+    /* ===== Regions ===== */
+    .regions{display:flex; gap:18px; flex-wrap:wrap; align-items:center}
+    .flag{width:18px; height:12px; background:#ddd; border-radius:2px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+    .region{display:flex; align-items:center; gap:8px; padding:10px 12px; background:#fff; border:1px solid var(--border); border-radius:999px}
+
+    /* ===== Newsletter ===== */
+    .newsletter{background:#fff; border:1px solid var(--border); border-radius:16px; padding:18px; display:flex; flex-direction:column; align-items:center; gap:12px}
+    .newsletter .row{display:flex; gap:8px; width:100%; max-width:420px}
+    .newsletter input{flex:1; border:1px solid var(--border); border-radius:10px; padding:10px}
+
+    /* ===== Footer ===== */
+    footer{margin:26px 0 50px; color:#4b5563}
+    .footer-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:20px}
+    .footer-card{background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px}
+    .small{font-size:12px; color:#6b7280}
+
+    /* ===== Utilities ===== */
+    .row{display:flex; gap:10px; align-items:center}
+    .between{display:flex; align-items:center; justify-content:space-between}
+
+    /* ===== Responsive ===== */
+    @media (max-width:1200px){
+      :root{--max:1000px}
+      .hero-row{grid-template-columns:200px 1fr 240px}
+      .cards-grid{grid-template-columns:repeat(5,1fr)}
+    }
+    @media (max-width:1024px){
+      :root{--max:920px}
+      .hero-row{grid-template-columns:1fr}
+      .user-card{order:3}
+      .sidecats{order:2}
+      .hero{order:1; min-height:200px}
+      .rfq{grid-template-columns:1fr}
+      .cards-grid{grid-template-columns:repeat(4,1fr)}
+      .grid{grid-template-columns:repeat(3,1fr)}
+      .deals-grid{grid-template-columns:repeat(3,1fr)}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width:720px){
+      .search{flex-direction:column; align-items:stretch}
+      .nav .wrap{padding:8px 0}
+      .cards-grid{grid-template-columns:repeat(2,1fr)}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .deals-grid{grid-template-columns:repeat(2,1fr)}
+      .services{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+      .newsletter .row{flex-direction:column}
+    }
+    @media (max-width:420px){
+      .nav a{font-size:13px}
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== TOP BAR ===== -->
+  <div class="topbar">
+    <div class="container wrap">
+      <div class="brand"><div class="logo">B</div> Brand</div>
+      <div class="search">
+        <select class="select" aria-label="All category">
+          <option>All category</option>
+          <option>Electronics</option>
+          <option>Home & Garden</option>
+        </select>
+        <input aria-label="Search" placeholder="Search" />
+        <button class="btn" id="searchBtn">Search</button>
+      </div>
+      <div class="actions">
+        <a href="#" title="Profile">👤 <span class="tag">Profile</span></a>
+        <a href="#" title="Messages">💬 <span class="tag">Messages</span></a>
+        <a href="#" title="Orders">🧾 <span class="tag">Orders</span></a>
+        <a href="#" title="Cart">🛒 <span class="tag">My cart</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NAV ===== -->
+  <div class="nav">
+    <div class="container wrap">
+      <a class="active" href="#">All category</a>
+      <a href="#">Hot offers</a>
+      <a href="#">Gift boxes</a>
+      <a href="#">Projects</a>
+      <a href="#">Menu item</a>
+      <a href="#">Help</a>
+    </div>
+  </div>
+
+  <!-- ===== HERO + SIDEBAR ===== -->
+  <div class="container">
+    <div class="hero-row">
+      <!-- Sidebar categories -->
+      <aside class="sidecats">
+        <h4>Automobiles</h4>
+        <ul>
+          <li><span>Clothes and wear</span> ➜</li>
+          <li><span>Home interiors</span> ➜</li>
+          <li><span>Computer and tech</span> ➜</li>
+          <li><span>Tools, equipments</span> ➜</li>
+          <li><span>Sports and outdoor</span> ➜</li>
+          <li><span>Animal and pets</span> ➜</li>
+          <li><span>Machinery tools</span> ➜</li>
+          <li><span>More category</span> ➜</li>
+        </ul>
+      </aside>
+
+      <!-- Hero banner -->
+      <section class="hero">
+        <span class="chip">Latest trending</span>
+        <h2>Electronic items</h2>
+        <p>Discover headphones, laptops and more — fresh deals updated daily.</p>
+        <button class="btn">Learn more</button>
+        <img class="art" src="https://picsum.photos/700/380?random=11" alt="Electronics collage" />
+      </section>
+
+      <!-- Account / actions column -->
+      <aside class="user-card">
+        <div class="user-top">
+          <div class="avatar"></div>
+          <div>
+            <div class="title">Hi, user</div>
+            <div class="tag">let's get stated</div>
+          </div>
+        </div>
+        <div class="stack user-actions">
+          <button class="btn">Join now</button>
+          <button class="btn secondary">Log in</button>
+        </div>
+        <div class="note">Get US $10 off with a new supplier.</div>
+        <div class="note" style="background:#e0f2fe; border-color:#bae6fd">Send quotes with supplier preferences.</div>
+      </aside>
+    </div>
+
+    <!-- Deals & offers -->
+    <section class="deals">
+      <div class="between">
+        <h4>Deals and offers <span class="tag">Hygiene equipments</span></h4>
+        <div class="timer" data-deal="main">
+          <div class="timebox"><span data-d="dd">04</span><div class="tag">Days</div></div>
+          <div class="timebox"><span data-d="hh">13</span><div class="tag">Hour</div></div>
+          <div class="timebox"><span data-d="mm">34</span><div class="tag">Min</div></div>
+          <div class="timebox"><span data-d="ss">56</span><div class="tag">Sec</div></div>
+        </div>
+      </div>
+      <div class="deals-grid">
+        <div class="deal">
+          <div class="thumb"><img src="https://picsum.photos/160/110?random=20" alt="Smart watch" /></div>
+          <div class="title">Smart watches</div>
+          <span class="badge sale">−25%</span>
+        </div>
+        <div class="deal">
+          <div class="thumb"><img src="https://picsum.photos/160/110?random=21" alt="Laptops" /></div>
+          <div class="title">Laptops</div>
+          <span class="badge sale">−15%</span>
+        </div>
+        <div class="deal">
+          <div class="thumb"><img src="https://picsum.photos/160/110?random=22" alt="Cameras" /></div>
+          <div class="title">GoPro cameras</div>
+          <span class="badge sale">−40%</span>
+        </div>
+        <div class="deal">
+          <div class="thumb"><img src="https://picsum.photos/160/110?random=23" alt="Headphones" /></div>
+          <div class="title">Headphones</div>
+          <span class="badge sale">−25%</span>
+        </div>
+        <div class="deal">
+          <div class="thumb"><img src="https://picsum.photos/160/110?random=24" alt="Cameras" /></div>
+          <div class="title">Canon cameras</div>
+          <span class="badge sale">−25%</span>
+        </div>
+        <div class="deal">
+          <div class="thumb"><img src="https://picsum.photos/160/110?random=25" alt="Accessories" /></div>
+          <div class="title">Accessories</div>
+          <span class="badge sale">−18%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Home & outdoor / Consumer electronics blocks -->
+    <section class="section">
+      <div class="cards-grid">
+        <div class="card"><div class="pic"><img src="https://picsum.photos/300/180?random=30" alt="Home"/></div><div class="body"><div class="title">Home and outdoor</div><button class="btn secondary">Source now</button></div></div>
+        <div class="card"><div class="pic"><img src="https://picsum.photos/300/180?random=31" alt="Sofas"/></div><div class="body"><div class="title">Soft chairs</div><span class="tag">From USD 19</span></div></div>
+        <div class="card"><div class="pic"><img src="https://picsum.photos/300/180?random=32" alt="Sofa & chair"/></div><div class="body"><div class="title">Sofa & chair</div><span class="tag">From USD 19</span></div></div>
+        <div class="card"><div class="pic"><img src="https://picsum.photos/300/180?random=33" alt="Kitchen"/></div><div class="body"><div class="title">Kitchen dishes</div><span class="tag">From USD 10</span></div></div>
+        <div class="card"><div class="pic"><img src="https://picsum.photos/300/180?random=34" alt="Smart watch"/></div><div class="body"><div class="title">Smart watches</div><span class="tag">From USD 19</span></div></div>
+        <div class="card"><div class="pic"><img src="https://picsum.photos/300/180?random=35" alt="Mixer"/></div><div class="body"><div class="title">Kitchen mixer</div><span class="tag">From USD 100</span></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cards-grid">
+        <div class="card"><div class="pic"><img src="https://picsum.photos/300/180?random=40" alt="Electronics"/></div><div class="body"><div class="title">Consumer electronics and gadgets</div><button class="btn secondary">Source now</button></div></div>
+        <div class="card"><div class="pic"><img src="https://picsum.photos/300/180?random=41" alt="Smart watch"/></div><div class="body"><div class="title">Smart watches</div><span class="tag">From USD 19</span></div></div>
+        <div class="card"><div class="pic"><img src="https://picsum.photos/300/180?random=42" alt="Cameras"/></div><div class="body"><div class="title">Cameras</div><span class="tag">From USD 89</span></div></div>
+        <div class="card"><div class="pic"><img src="https://picsum.photos/300/180?random=43" alt="Headphones"/></div><div class="body"><div class="title">Headphones</div><span class="tag">From USD 29</span></div></div>
+        <div class="card"><div class="pic"><img src="https://picsum.photos/300/180?random=44" alt="Gaming"/></div><div class="body"><div class="title">Gaming set</div><span class="tag">From USD 69</span></div></div>
+        <div class="card"><div class="pic"><img src="https://picsum.photos/300/180?random=45" alt="Laptops"/></div><div class="body"><div class="title">Laptops & PC</div><span class="tag">From USD 340</span></div></div>
+      </div>
+    </section>
+
+    <!-- RFQ banner -->
+    <section class="rfq">
+      <div>
+        <h3>An easy way to send requests to all suppliers</h3>
+        <p class="tag">Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt.</p>
+      </div>
+      <form class="form" onsubmit="event.preventDefault(); alert('Inquiry sent!')">
+        <label>
+          <div class="tag">What item you need?</div>
+          <input required placeholder="Type the product name" />
+        </label>
+        <label>
+          <div class="tag">Type more details</div>
+          <textarea rows="3" placeholder="Details, specs, etc."></textarea>
+        </label>
+        <div class="between">
+          <label style="flex:1">
+            <div class="tag">Quantity</div>
+            <input type="number" min="1" value="10" />
+          </label>
+          <label style="width:120px">
+            <div class="tag">Unit</div>
+            <select><option>Pcs</option><option>Boxes</option></select>
+          </label>
+        </div>
+        <button class="btn" type="submit">Send inquiry</button>
+      </form>
+    </section>
+
+    <!-- Recommended items -->
+    <h3 style="margin:22px 0 10px">Recommended items</h3>
+    <div class="grid">
+      <!-- 8 items -->
+      <div class="product"><div class="thumb"><img src="https://picsum.photos/320/200?random=51" alt="shirt"></div><div class="info"><div class="price">$10.30</div><div class="tag">T‑shirts with multiple colors, for men</div></div></div>
+      <div class="product"><div class="thumb"><img src="https://picsum.photos/320/200?random=52" alt="jacket"></div><div class="info"><div class="price">$10.30</div><div class="tag">Jeans shorts for men blue color</div></div></div>
+      <div class="product"><div class="thumb"><img src="https://picsum.photos/320/200?random=53" alt="suit"></div><div class="info"><div class="price">$12.50</div><div class="tag">Brown winter coat medium size</div></div></div>
+      <div class="product"><div class="thumb"><img src="https://picsum.photos/320/200?random=54" alt="wallet"></div><div class="info"><div class="price">$34.00</div><div class="tag">Jeans bag for travel</div></div></div>
+      <div class="product"><div class="thumb"><img src="https://picsum.photos/320/200?random=55" alt="leather"></div><div class="info"><div class="price">$99.00</div><div class="tag">Leather wallet</div></div></div>
+      <div class="product"><div class="thumb"><img src="https://picsum.photos/320/200?random=56" alt="jeans"></div><div class="info"><div class="price">$9.99</div><div class="tag">Canon camera black, 100x zoom</div></div></div>
+      <div class="product"><div class="thumb"><img src="https://picsum.photos/320/200?random=57" alt="headset"></div><div class="info"><div class="price">$8.99</div><div class="tag">Headset for gaming with mic</div></div></div>
+      <div class="product"><div class="thumb"><img src="https://picsum.photos/320/200?random=58" alt="kettle"></div><div class="info"><div class="price">$80.95</div><div class="tag">Jeans bag for travel for men</div></div></div>
+    </div>
+
+    <!-- Extra services -->
+    <h3 style="margin:26px 0 10px">Our extra services</h3>
+    <div class="services">
+      <div class="svc"><div class="thumb"><img src="https://picsum.photos/600/260?random=61" alt="warehouse"></div><div class="body"><div class="between"><strong>Source from Industry Hubs</strong><span>➡️</span></div></div></div>
+      <div class="svc"><div class="thumb"><img src="https://picsum.photos/600/260?random=62" alt="customize"></div><div class="body"><div class="between"><strong>Customize Your Products</strong><span>➡️</span></div></div></div>
+      <div class="svc"><div class="thumb"><img src="https://picsum.photos/600/260?random=63" alt="shipping"></div><div class="body"><div class="between"><strong>Fast, reliable shipping by ocean or air</strong><span>➡️</span></div></div></div>
+    </div>
+
+    <!-- Regions -->
+    <h3 style="margin:26px 0 10px">Suppliers by region</h3>
+    <div class="regions">
+      <div class="region"><span class="flag"></span><span>Arabic Emirates</span></div>
+      <div class="region"><span class="flag"></span><span>Australia</span></div>
+      <div class="region"><span class="flag"></span><span>United States</span></div>
+      <div class="region"><span class="flag"></span><span>Russia</span></div>
+      <div class="region"><span class="flag"></span><span>Italy</span></div>
+      <div class="region"><span class="flag"></span><span>Denmark</span></div>
+      <div class="region"><span class="flag"></span><span>France</span></div>
+      <div class="region"><span class="flag"></span><span>China</span></div>
+      <div class="region"><span class="flag"></span><span>Great Britain</span></div>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="newsletter" style="margin:26px 0">
+      <strong>Subscribe on our newsletter</strong>
+      <div class="tag">Get daily news on upcoming offers from many suppliers all over the world</div>
+      <div class="row">
+        <input placeholder="Email" type="email" />
+        <button class="btn">Subscribe</button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-grid">
+        <div class="footer-card">
+          <div class="row brand" style="margin-bottom:8px"><div class="logo">B</div> Brand</div>
+          <div class="small">Best information about the company gies here but now lorem ipsum is</div>
+        </div>
+        <div class="footer-card">
+          <strong>About</strong>
+          <ul class="small">
+            <li>About Us</li><li>Find store</li><li>Categories</li><li>Blogs</li>
+          </ul>
+        </div>
+        <div class="footer-card">
+          <strong>Partnership</strong>
+          <ul class="small">
+            <li>About Us</li><li>Find store</li><li>Find store</li><li>Careers</li>
+          </ul>
+        </div>
+        <div class="footer-card">
+          <strong>Information</strong>
+          <ul class="small">
+            <li>Help Center</li><li>Money Refund</li><li>Shipping</li><li>Contact us</li>
+          </ul>
+        </div>
+        <div class="footer-card">
+          <strong>For users</strong>
+          <ul class="small">
+            <li>Login</li><li>Register</li><li>Settings</li><li>My Orders</li>
+          </ul>
+        </div>
+      </div>
+      <div class="small" style="margin-top:14px">© 2025 Ecommerce.</div>
+    </footer>
+  </div>
+
+  <script>
+    // Basic search interaction
+    document.getElementById('searchBtn').addEventListener('click', ()=>{
+      alert('Search triggered (demo)');
+    });
+
+    // Countdown timer (24h rolling) — visually matches the screenshot boxes
+    const start = Date.now();
+    const boxes = document.querySelector('[data-deal="main"]').querySelectorAll('[data-d]');
+    function tick(){
+      const now = Date.now();
+      const total = 24*60*60; // seconds in 24h
+      const elapsed = Math.floor((now - start)/1000);
+      const remain = total - (elapsed % total);
+      const dd = Math.floor(remain / 86400);
+      const hh = Math.floor((remain % 86400) / 3600);
+      const mm = Math.floor((remain % 3600) / 60);
+      const ss = Math.floor(remain % 60);
+      const map = {dd, hh, mm, ss};
+      boxes.forEach(b=>{
+        const k = b.getAttribute('data-d');
+        b.textContent = String(map[k]).padStart(2,'0');
+      });
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Small enhancement: keep cards the same height
+    const equalize = (selector)=>{
+      const items = document.querySelectorAll(selector);
+      let max = 0;
+      items.forEach(i=>{ max = Math.max(max, i.clientHeight); });
+      items.forEach(i=>{ i.style.minHeight = max + 'px'; });
+    };
+    window.addEventListener('load', ()=>{
+      equalize('.deal');
+      equalize('.product');
+    });
+    window.addEventListener('resize', ()=>{
+      ['.deal','.product'].forEach(sel=>{
+        document.querySelectorAll(sel).forEach(i=> i.style.minHeight = '');
+        equalize(sel);
+      });
+    });
+  </script>
+</body>
+</html>
